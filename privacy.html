@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlipOS — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0A84FF;
+      --green: #30D158;
+      --border: #e5e5ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --border: #2c2c2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Thonburi", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(48, 209, 88, 0.14);
+      color: var(--green);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+    }
+    p, li {
+      color: var(--text);
+      font-size: 15px;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">Slip<span>OS</span> · Privacy Policy</div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-th" onclick="setLang('th')">ภาษาไทย</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <!-- THAI -->
+    <div id="content-th" class="card">
+      <div class="badge">100% On-Device Privacy</div>
+      <h1>นโยบายความเป็นส่วนตัวของ SlipOS</h1>
+      <p class="muted">อัปเดตล่าสุด: ธันวาคม 2026</p>
+      <p>
+        SlipOS ออกแบบมาเพื่อให้ข้อมูลทางการเงินของคุณเป็นความลับสูงสุด
+        ทุกขั้นตอนตั้งแต่การอ่านสลิป การแยกหมวดหมู่ การคำนวณบัตรเครดิต ไปจนถึงการวิเคราะห์ด้วย AI
+        ทำงาน <strong>บนเครื่อง iPhone ของคุณเท่านั้น</strong>
+      </p>
+
+      <h2>1. ข้อมูลที่แอปไม่เก็บและไม่ส่งออก</h2>
+      <ul>
+        <li>ไม่มีการสมัครสมาชิก ไม่ต้องเชื่อมต่อบัญชีธนาคาร และไม่ขอรหัสผ่านหรือ PIN ธนาคารใดๆ</li>
+        <li>รูปภาพสลิปและรายการรายรับ–รายจ่ายทั้งหมดประมวลผลบนเครื่องด้วย Apple Vision OCR และ On-Device AI</li>
+        <li>ผู้พัฒนาไม่สามารถเข้าถึง อ่าน หรือดูข้อมูลการเงินของคุณได้</li>
+        <li>ไม่มีโฆษณา ไม่มีเครื่องมือติดตามพฤติกรรม (Analytics/Trackers) และไม่ขายข้อมูลให้บุคคลที่สาม</li>
+      </ul>
+
+      <h2>2. สิทธิ์การเข้าถึงอุปกรณ์</h2>
+      <ul>
+        <li><strong>คลังรูปภาพ (Photo Library):</strong> ใช้สแกนรูปสลิปโอนเงินในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดรูปออกนอกเครื่อง</li>
+        <li><strong>การแจ้งเตือน (Notifications):</strong> ใช้แจ้งผลสรุปการสแกนสลิปบนเครื่องของคุณ (Local Notification)</li>
+        <li><strong>Face ID / รหัสผ่าน:</strong> ใช้ล็อกหน้าจอแอปบนเครื่องของคุณผ่านระบบความปลอดภัยมาตรฐานของ iOS</li>
+        <li><strong>Local Network (ตัวเลือกเสริม):</strong> ใช้เฉพาะเมื่อคุณเปิดใช้งานซิงก์กับเซิร์ฟเวอร์ส่วนตัวของคุณเอง (Self-Hosted)</li>
+      </ul>
+
+      <h2>3. การซิงก์ผ่าน Private iCloud (CloudKit)</h2>
+      <p>
+        เมื่อคุณเปิดใช้ iCloud Sync ข้อมูลจะถูกเก็บไว้ใน <strong>Private iCloud Database</strong>
+        ภายใต้บัญชี Apple ID ของคุณเองเท่านั้น ผู้พัฒนาไม่สามารถเข้าถึงข้อมูลในส่วนนี้ได้
+      </p>
+
+      <h2>4. ติดต่อผู้พัฒนา</h2>
+      <p>
+        หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว ติดต่อได้ที่:
+        <a href="mailto:[your-email@example.com]">[your-email@example.com]</a>
+        · <a href="support.html">หน้าช่วยเหลือ (Support)</a>
+      </p>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="content-en" class="card hidden">
+      <div class="badge">100% On-Device Privacy</div>
+      <h1>SlipOS Privacy Policy</h1>
+      <p class="muted">Last updated: December 2026</p>
+      <p>
+        SlipOS is engineered around strict financial privacy. Slip OCR, smart categorization,
+        credit card reconciliation, and AI insights all run <strong>100% locally on your iPhone</strong>.
+      </p>
+
+      <h2>1. Data We Do Not Collect</h2>
+      <ul>
+        <li>No account sign-up, no banking API connections, and no bank passwords or PINs required.</li>
+        <li>All slip images and transactions are processed on-device via Apple Vision OCR and On-Device AI.</li>
+        <li>The developer has zero access to your financial records or photos.</li>
+        <li>No ads, no third-party tracking SDKs, and no data selling.</li>
+      </ul>
+
+      <h2>2. Device Permissions</h2>
+      <ul>
+        <li><strong>Photo Library:</strong> Used exclusively on-device to scan saved transfer slip images. Photos never leave your device.</li>
+        <li><strong>Notifications:</strong> Used solely for local scan summary alerts generated on your device.</li>
+        <li><strong>Face ID / Passcode:</strong> Used locally to protect app access via standard iOS authentication.</li>
+        <li><strong>Local Network (Optional):</strong> Used only if you explicitly connect an optional self-hosted sync server on your own LAN.</li>
+      </ul>
+
+      <h2>3. Private iCloud Sync (CloudKit)</h2>
+      <p>
+        When enabled, data syncs exclusively within your personal Apple ID's <strong>Private iCloud Database</strong>.
+        The developer cannot view or access your Private CloudKit data.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        For privacy inquiries, please contact:
+        <a href="mailto:[your-email@example.com]">[your-email@example.com]</a>
+        · <a href="support.html">Support Page</a>
+      </p>
+    </div>
+
+    <div class="footer">© 2026 SlipOS. Built for private personal finance.</div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-th').classList.toggle('hidden', lang !== 'th');
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
