@@ -8,16 +8,19 @@
     :root {
       --bg: #f5f5f7;
       --card: #ffffff;
+      --subcard: #f9fafb;
       --text: #1d1d1f;
       --muted: #6e6e73;
       --accent: #0A84FF;
       --green: #30D158;
+      --indigo: #5E5CE6;
       --border: #e5e5ea;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #000000;
         --card: #1c1c1e;
+        --subcard: #242426;
         --text: #f5f5f7;
         --muted: #98989d;
         --border: #2c2c2e;
@@ -32,10 +35,7 @@
       line-height: 1.65;
       padding: 24px 16px 64px;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .container { max-width: 780px; margin: 0 auto; }
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -44,11 +44,7 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     .brand span { color: var(--accent); }
     .lang-toggle {
       display: inline-flex;
@@ -67,16 +63,24 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 28px;
+      padding: 28px;
       margin-bottom: 18px;
+    }
+    .split-box {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .split-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
     }
     .badge {
       display: inline-block;
@@ -88,37 +92,26 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      line-height: 1.25;
+    .badge-opt {
+      display: inline-block;
+      background: rgba(10, 132, 255, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
-    h2 {
-      margin: 22px 0 8px;
-      font-size: 18px;
-    }
-    p, li {
-      color: var(--text);
-      font-size: 15px;
-    }
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0;
-    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 22px 0 8px; font-size: 18px; }
+    p, li { color: var(--text); font-size: 15px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    ul { padding-left: 20px; margin: 8px 0; }
     li { margin-bottom: 6px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .hidden { display: none; }
-    .footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -133,38 +126,50 @@
 
     <!-- THAI -->
     <div id="content-th" class="card">
-      <div class="badge">100% On-Device Privacy</div>
+      <div class="badge">Local-First Privacy Architecture</div>
       <h1>นโยบายความเป็นส่วนตัวของ SlipOS</h1>
-      <p class="muted">อัปเดตล่าสุด: ธันวาคม 2026</p>
+      <p class="muted">อัปเดตล่าสุด: 11 ธันวาคม 2026</p>
       <p>
-        SlipOS ออกแบบมาเพื่อให้ข้อมูลทางการเงินของคุณเป็นความลับสูงสุด
-        ทุกขั้นตอนตั้งแต่การอ่านสลิป การแยกหมวดหมู่ การคำนวณบัตรเครดิต ไปจนถึงการวิเคราะห์ด้วย AI
-        ทำงาน <strong>บนเครื่อง iPhone ของคุณเท่านั้น</strong>
+        SlipOS ออกแบบด้วยสถาปัตยกรรมแบบ <strong>Local-First</strong> เพื่อให้โปร่งใสชัดเจนที่สุด
+        ด้านล่างนี้คือการแยกอย่างชัดเจนระหว่าง <strong>สิ่งที่ประมวลผลและอยู่บนเครื่องของคุณเสมอ</strong>
+        กับ <strong>ข้อมูลที่ออกจากเครื่องเฉพาะเมื่อคุณเลือกเปิด Sync ด้วยตัวเอง</strong>
       </p>
 
-      <h2>1. ข้อมูลที่แอปไม่เก็บและไม่ส่งออก</h2>
+      <div class="split-box">
+        <h3>1. ประมวลผลและเก็บอยู่บนเครื่องของคุณเสมอ (ไม่มีการส่งออก)</h3>
+        <ul>
+          <li><strong>รูปภาพสลิปต้นฉบับ:</strong> การอ่านสลิปด้วย Apple Vision OCR และการถอดรหัส BOT Mini-QR ทำงานบน iPhone ของคุณ 100% ไฟล์รูปภาพสลิปจะ <strong>ไม่ถูกอัปโหลด</strong> ไปยัง iCloud ของแอปหรือเซิร์ฟเวอร์ใดๆ</li>
+          <li><strong>AI วิเคราะห์การเงิน & การคำนวณบัตรเครดิต:</strong> การจัดหมวดหมู่ การกันซ้ำบัตรเครดิต และคำแนะนำ AI ทำงานบนเครื่องทั้งหมด ไม่ส่งข้อมูลไป External AI API</li>
+          <li><strong>ข้อมูลลับใน iOS Keychain:</strong> รหัสผ่าน App Lock PIN (Salted SHA-256), เลข PromptPay และ API Token เก็บใน Keychain บนเครื่องเท่านั้น</li>
+          <li><strong>โหมดเริ่มต้น (Local Mode):</strong> โดยค่าเริ่มต้น ข้อมูลทั้งหมดจะอยู่เฉพาะในเครื่องของคุณ ไม่มีข้อมูลใดถูกส่งออกนอกอุปกรณ์</li>
+        </ul>
+      </div>
+
+      <div class="split-box">
+        <div class="badge-opt">Opt-In Only · เฉพาะเมื่อผู้ใช้เลือกเปิด</div>
+        <h3>2. ข้อมูลที่ออกจากเครื่องเมื่อคุณเลือกเปิดใช้งาน Sync</h3>
+        <ul>
+          <li><strong>Private iCloud Sync (CloudKit):</strong> หากคุณเปิดโหมด iCloud แอปจะซิงก์เฉพาะ <em>ข้อมูลบันทึกบัญชีที่มีโครงสร้าง</em> (รายการธุรกรรม, ชื่อบัญชี/เลขท้าย 4 หลัก, หมวดหมู่, กฎจำร้านค้า, งบประมาณ, แผนผ่อนชำระ, การตั้งค่า และ Log ข้อความดิบจากการสแกนสำหรับ Re-parse — <strong>ไม่รวมรูปภาพสลิปและรหัส Keychain</strong>) ไปยัง <strong>Private iCloud Database</strong> ภายใต้ Apple ID ของคุณเอง ผู้พัฒนาไม่สามารถเข้าถึงข้อมูลส่วนนี้ได้</li>
+          <li><strong>Self-Hosted Server Sync (ตัวเลือกเสริมสำหรับผู้ตั้งเซิร์ฟเวอร์เอง):</strong> ปิดเป็นค่าเริ่มต้น หากคุณกรอก Server URL (HTTPS) และ Token ของเซิร์ฟเวอร์คุณเอง แอปจะส่งข้อมูลบันทึกบัญชีชุดเดียวกันไปยังเซิร์ฟเวอร์ที่คุณควบคุมเองโดยตรง (โหมด Remote Widget จะดึงเฉพาะยอดสรุปเท่านั้น)</li>
+        </ul>
+      </div>
+
+      <h2>3. สิ่งที่แอปไม่มีและไม่เคยทำ</h2>
       <ul>
-        <li>ไม่มีการสมัครสมาชิก ไม่ต้องเชื่อมต่อบัญชีธนาคาร และไม่ขอรหัสผ่านหรือ PIN ธนาคารใดๆ</li>
-        <li>รูปภาพสลิปและรายการรายรับ–รายจ่ายทั้งหมดประมวลผลบนเครื่องด้วย Apple Vision OCR และ On-Device AI</li>
-        <li>ผู้พัฒนาไม่สามารถเข้าถึง อ่าน หรือดูข้อมูลการเงินของคุณได้</li>
-        <li>ไม่มีโฆษณา ไม่มีเครื่องมือติดตามพฤติกรรม (Analytics/Trackers) และไม่ขายข้อมูลให้บุคคลที่สาม</li>
+        <li><strong>ไม่มีเซิร์ฟเวอร์กลางของผู้พัฒนา</strong> ไม่มีระบบบัญชีผู้ใช้ และไม่เก็บข้อมูลของคุณไว้ฝั่งผู้พัฒนา</li>
+        <li>ไม่มีการเชื่อมต่อ Bank API และไม่ขอรหัสผ่านหรือ PIN ธนาคารใดๆ</li>
+        <li>ไม่มีโฆษณา ไม่มี SDK ติดตามพฤติกรรม (Analytics / Trackers) และไม่ขายข้อมูลให้บุคคลที่สาม</li>
       </ul>
 
-      <h2>2. สิทธิ์การเข้าถึงอุปกรณ์</h2>
+      <h2>4. สิทธิ์การเข้าถึงอุปกรณ์</h2>
       <ul>
-        <li><strong>คลังรูปภาพ (Photo Library):</strong> ใช้สแกนรูปสลิปโอนเงินในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดรูปออกนอกเครื่อง</li>
-        <li><strong>การแจ้งเตือน (Notifications):</strong> ใช้แจ้งผลสรุปการสแกนสลิปบนเครื่องของคุณ (Local Notification)</li>
-        <li><strong>Face ID / รหัสผ่าน:</strong> ใช้ล็อกหน้าจอแอปบนเครื่องของคุณผ่านระบบความปลอดภัยมาตรฐานของ iOS</li>
-        <li><strong>Local Network (ตัวเลือกเสริม):</strong> ใช้เฉพาะเมื่อคุณเปิดใช้งานซิงก์กับเซิร์ฟเวอร์ส่วนตัวของคุณเอง (Self-Hosted)</li>
+        <li><strong>คลังรูปภาพ (Photo Library):</strong> ใช้สแกนรูปสลิปโอนเงินบนเครื่องด้วย Apple Vision OCR เท่านั้น รูปภาพไม่ออกจากเครื่อง</li>
+        <li><strong>การแจ้งเตือน (Notifications):</strong> ใช้แจ้งผลสแกนสลิปและแจ้งเตือนวันครบกำหนดบัตรเครดิตบนเครื่องของคุณ (Local Notification)</li>
+        <li><strong>Face ID / รหัสผ่าน:</strong> ใช้ล็อกหน้าจอแอปบนเครื่องผ่านระบบความปลอดภัยมาตรฐานของ iOS</li>
+        <li><strong>Local Network (ตัวเลือกเสริม):</strong> ใช้เฉพาะเมื่อคุณตั้งค่าซิงก์กับเซิร์ฟเวอร์ส่วนตัว (Self-Hosted) บนเครือข่ายของคุณเอง</li>
       </ul>
 
-      <h2>3. การซิงก์ผ่าน Private iCloud (CloudKit)</h2>
-      <p>
-        เมื่อคุณเปิดใช้ iCloud Sync ข้อมูลจะถูกเก็บไว้ใน <strong>Private iCloud Database</strong>
-        ภายใต้บัญชี Apple ID ของคุณเองเท่านั้น ผู้พัฒนาไม่สามารถเข้าถึงข้อมูลในส่วนนี้ได้
-      </p>
-
-      <h2>4. ติดต่อผู้พัฒนา</h2>
+      <h2>5. ติดต่อผู้พัฒนา</h2>
       <p>
         หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว ติดต่อได้ที่:
         <a href="mailto:[bakoyoko@hotmail.com]">[bakoyoko@hotmail.com]</a>
@@ -174,37 +179,50 @@
 
     <!-- ENGLISH -->
     <div id="content-en" class="card hidden">
-      <div class="badge">100% On-Device Privacy</div>
+      <div class="badge">Local-First Privacy Architecture</div>
       <h1>SlipOS Privacy Policy</h1>
-      <p class="muted">Last updated: December 2026</p>
+      <p class="muted">Last updated: December 11, 2026</p>
       <p>
-        SlipOS is engineered around strict financial privacy. Slip OCR, smart categorization,
-        credit card reconciliation, and AI insights all run <strong>100% locally on your iPhone</strong>.
+        SlipOS is engineered around a transparent <strong>Local-First Architecture</strong>.
+        Below is the exact separation between <strong>what always stays and runs strictly on your device</strong>
+        and <strong>what data leaves your device only if you explicitly enable optional sync</strong>.
       </p>
 
-      <h2>1. Data We Do Not Collect</h2>
+      <div class="split-box">
+        <h3>1. Always On-Device (Never Leaves Your iPhone)</h3>
+        <ul>
+          <li><strong>Original Slip Images:</strong> Apple Vision OCR and BOT Mini-QR decoding run 100% locally on your iPhone. Original slip photos are <strong>never uploaded</strong> to CloudKit or any server.</li>
+          <li><strong>Categorization, Card Logic & On-Device AI:</strong> Expense sorting, credit card reconciliation, and financial insights execute strictly on-device with zero external AI API calls.</li>
+          <li><strong>Local iOS Keychain Secrets:</strong> App Lock PIN hashes (salted SHA-256), your PromptPay ID, and sync API tokens stay exclusively inside your local iOS Keychain.</li>
+          <li><strong>Default Mode (Local Only):</strong> Out of the box, 100% of your financial records remain strictly on your device.</li>
+        </ul>
+      </div>
+
+      <div class="split-box">
+        <div class="badge-opt">Opt-In Only · Disabled Unless You Enable Sync</div>
+        <h3>2. What Leaves Your Device When You Enable Optional Sync</h3>
+        <ul>
+          <li><strong>Private iCloud Sync (CloudKit):</strong> Only if you choose iCloud mode, SlipOS syncs structured ledger data (transactions, account names/masked last-4, categories, merchant rules, budgets, installment plans, app settings, and raw scan text logs used for re-parsing — <strong>excluding slip photos and Keychain secrets</strong>) directly to your personal <strong>Apple Private iCloud Database</strong>. The developer has zero access to this data.</li>
+          <li><strong>Self-Hosted Server Sync (Optional Advanced Mode, Disabled by Default):</strong> Only if you manually enter your own HTTPS server URL and token does SlipOS transmit that same structured ledger data over HTTPS to your own server. (Remote Widget mode requests only aggregated summary metrics.)</li>
+        </ul>
+      </div>
+
+      <h2>3. What We Never Do</h2>
       <ul>
-        <li>No account sign-up, no banking API connections, and no bank passwords or PINs required.</li>
-        <li>All slip images and transactions are processed on-device via Apple Vision OCR and On-Device AI.</li>
-        <li>The developer has zero access to your financial records or photos.</li>
-        <li>No ads, no third-party tracking SDKs, and no data selling.</li>
+        <li><strong>No developer-operated servers</strong> storing user data, and no user account sign-up.</li>
+        <li>No banking API connections, and never asks for bank passwords or PINs.</li>
+        <li>No ads, no third-party analytics/tracking SDKs, and no data selling.</li>
       </ul>
 
-      <h2>2. Device Permissions</h2>
+      <h2>4. Device Permissions</h2>
       <ul>
-        <li><strong>Photo Library:</strong> Used exclusively on-device to scan saved transfer slip images. Photos never leave your device.</li>
-        <li><strong>Notifications:</strong> Used solely for local scan summary alerts generated on your device.</li>
+        <li><strong>Photo Library:</strong> Used exclusively on-device to scan saved transfer slip images with Apple Vision OCR. Photos never leave your device.</li>
+        <li><strong>Notifications:</strong> Used solely for local scan summary alerts and upcoming card due-date reminders on your device.</li>
         <li><strong>Face ID / Passcode:</strong> Used locally to protect app access via standard iOS authentication.</li>
-        <li><strong>Local Network (Optional):</strong> Used only if you explicitly connect an optional self-hosted sync server on your own LAN.</li>
+        <li><strong>Local Network (Optional):</strong> Used only if you explicitly configure an optional self-hosted sync server on your own LAN.</li>
       </ul>
 
-      <h2>3. Private iCloud Sync (CloudKit)</h2>
-      <p>
-        When enabled, data syncs exclusively within your personal Apple ID's <strong>Private iCloud Database</strong>.
-        The developer cannot view or access your Private CloudKit data.
-      </p>
-
-      <h2>4. Contact</h2>
+      <h2>5. Contact</h2>
       <p>
         For privacy inquiries, please contact:
         <a href="mailto:[bakoyoko@hotmail.com]">[bakoyoko@hotmail.com]</a>
